@@ -14,7 +14,7 @@ and this project adheres to
 ### Changed
 
 - Repository metadata points at the public GitHub repository, and the package
-  author is `leolloke`.
+  author is `lleolloke`.
 - Finding IDs now include the handler or syntax-error column. Distinct findings
   that share a file and line are preserved; exact duplicates still deduplicate.
 
@@ -66,5 +66,5 @@ and this project adheres to
 - Report excerpts redact authorization headers, bearer/basic tokens, API keys,
   password/secret fields, sensitive query parameters, and common token formats.
 
-[Unreleased]: https://github.com/leolloke/PHANTOM/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/leolloke/PHANTOM/releases/tag/v0.1.0
+[Unreleased]: https://github.com/lleolloke/PHANTOM/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/lleolloke/PHANTOM/releases/tag/v0.1.0

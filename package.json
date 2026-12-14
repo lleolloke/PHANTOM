@@ -16,19 +16,19 @@
     "developer-tools"
   ],
   "license": "MIT",
-  "author": "leolloke",
+  "author": "lleolloke",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/leolloke/PHANTOM.git"
+    "url": "git+https://github.com/lleolloke/PHANTOM.git"
   },
   "bugs": {
-    "url": "https://github.com/leolloke/PHANTOM/issues"
+    "url": "https://github.com/lleolloke/PHANTOM/issues"
   },
-  "homepage": "https://github.com/leolloke/PHANTOM#readme",
+  "homepage": "https://github.com/lleolloke/PHANTOM#readme",
   "bin": {
     "phantom": "dist/cli.js"
   },
