@@ -62,7 +62,7 @@ function renderRoutes(report: ScanReport): string[] {
 }
 
 function renderHandlers(report: ScanReport): string[] {
-  if (report.handlers.length === 0) return ['  (no onClick/onSubmit handlers found)'];
+  if (report.handlers.length === 0) return ['  (no supported event handlers found)'];
 
   const lines = report.handlers.slice(0, MAX_LIST_ITEMS).map((handler) => {
     const location = `${handler.file}:${handler.line}`;

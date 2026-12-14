@@ -94,14 +94,18 @@ describe('form submit handler', () => {
     report = await scanFixture('form-submit');
   });
 
-  it('detects onSubmit and follows it to axios', () => {
+  it('detects onSubmit and onChange and follows them to axios and state', () => {
     expect(report.findings).toEqual([]);
-    expect(report.handlers).toHaveLength(1);
-    expect(report.handlers[0]).toMatchObject({
+    expect(report.handlers).toHaveLength(2);
+    const submit = report.handlers.find((handler) => handler.event === 'onSubmit');
+    expect(submit).toMatchObject({
       element: 'form',
       event: 'onSubmit',
       status: 'connected',
     });
+    expect(report.handlers.find((handler) => handler.event === 'onChange')?.status).toBe(
+      'connected',
+    );
     expect(httpEffects(report)).toContainEqual(
       expect.objectContaining({
         source: 'axios',
