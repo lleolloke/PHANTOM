@@ -1,0 +1,58 @@
+name: Feature request
+description: Suggest a new detection rule, output option, or integration.
+title: '[Feature]: '
+labels: ['enhancement', 'needs-triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        PHANTOM is intentionally conservative and read-only. Requests that add
+        execution of scanned code, write access to scanned sources, telemetry,
+        or network calls will not be accepted.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What question or workflow is currently hard to answer?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the behavior, CLI flag, or finding you want.
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A minimal source snippet and the expected PHANTOM output.
+      render: tsx
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Detection or tracing
+        - CLI and output
+        - Reports and privacy
+        - Documentation
+        - Packaging and CI
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: The request keeps PHANTOM read-only and does not execute scanned code.
+          required: true
+        - label: I checked existing issues and the known limitations in the README.
+          required: true

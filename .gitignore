@@ -1,0 +1,44 @@
+node_modules/
+dist/
+coverage/
+.tmp/
+phantom-report.json
+*.log
+
+# Build and packaging artifacts
+*.tgz
+*.tsbuildinfo
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.crt
+*.cer
+*.keystore
+.npmrc
+.netrc
+.yarnrc*
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Keep exclusion fixtures that intentionally use ignored directory names.
+!test/fixtures/exclusions/dist/
+!test/fixtures/exclusions/dist/**
+!test/fixtures/exclusions/node_modules/
+!test/fixtures/exclusions/node_modules/**
+!test/fixtures/exclusions/.next/
+!test/fixtures/exclusions/.next/**
