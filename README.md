@@ -6,8 +6,11 @@ Find empty handlers, controls with no statically observable effect, and API
 helpers that appear unused — without running your app.
 
 PHANTOM is a read-only static analyzer for React and TypeScript projects. It
-follows `onClick` and `onSubmit` handlers through local and imported functions
-to recognized `fetch` or Axios requests, state updates, navigation, and dialogs.
+follows supported JSX event handlers (`onClick`, `onSubmit`, `onChange`,
+`onInput`, `onKeyDown`, `onKeyUp`, `onBlur`, `onFocus`, `onMouseEnter`,
+`onMouseLeave`, `onPointerDown`, and `onPointerUp`) through local and imported
+functions to recognized `fetch` or Axios requests, state updates, navigation,
+and dialogs.
 It reports handlers that are empty, have no statically observable effect, or
 cannot be resolved, plus API helpers that appear unused and Next.js route/URL
 mismatches. PHANTOM never executes your project, so every result is a review
@@ -28,8 +31,8 @@ signal rather than proof of runtime behavior.
 PHANTOM is useful when you want a fast static map of what your UI controls
 actually reach:
 
-- Find buttons, forms, and custom controls whose `onClick`/`onSubmit` handlers
-  are empty or have no recognized effect.
+- Find buttons, forms, inputs, and custom controls whose supported event
+  handlers are empty or have no recognized effect.
 - See which handlers reach a `fetch` or Axios request, directly or through a
   local or imported helper.
 - Find API helper functions that have no references in the scanned files.
@@ -173,10 +176,12 @@ Confidence is a separate signal:
 The most important boundaries:
 
 - PHANTOM does not execute project code or prove runtime behavior.
-- Only `onClick` and `onSubmit` are analyzed in 0.1.0.
+- Only the supported JSX event attributes listed under
+  [Handlers and tracing](#handlers-and-tracing) are analyzed. Other event props,
+  render props, and imperative listeners are not.
 - HTTP recognition is shape-based; custom API clients and wrappers are not
   recognized.
-- A control with no `onClick`/`onSubmit` is not judged.
+- A control with no supported event handler is not judged.
 - Dynamic imports, computed property access, and dependency injection can hide
   real connections.
 
@@ -191,7 +196,7 @@ See [Known limitations](#known-limitations) for the complete list.
 | Category | Confidence | Meaning |
 | --- | --- | --- |
 | `syntax-error` | high | A confirmed TypeScript/JavaScript syntax error. Scanning continues on a best-effort basis. |
-| `event-handler-empty` | high | An `onClick`/`onSubmit` handler with an empty body (`() => {}`, `() => undefined`, or a `useCallback` wrapping one). |
+| `event-handler-empty` | high | A supported JSX event handler with an empty body (`() => {}`, `() => undefined`, or a `useCallback` wrapping one). |
 | `event-handler-no-observable-effect` | medium | A handler with no recognized HTTP call, state update, navigation, or dialog. It may still log or call unrecognized code. |
 | `event-handler-effect-unresolved` | low | A handler calls something PHANTOM cannot resolve statically (props, external packages, indirect dispatch). **Not evidence that the control is broken.** |
 | `api-helper-potentially-unused` | medium (local) / low (exported) | A top-level function performs an HTTP request and has no name-based references in the scanned files. |
@@ -201,8 +206,11 @@ explanation, confidence, and limitations.
 
 ### Handlers and tracing
 
-PHANTOM analyzes `onClick` and `onSubmit` on native elements and custom
-components (`<Button onClick={...}>`).
+PHANTOM analyzes these JSX event attributes on native elements and custom
+components (`<Button onClick={...}>`):
+
+`onClick`, `onSubmit`, `onChange`, `onInput`, `onKeyDown`, `onKeyUp`, `onBlur`,
+`onFocus`, `onMouseEnter`, `onMouseLeave`, `onPointerDown`, and `onPointerUp`.
 
 Starting from the handler expression it follows:
 
@@ -227,10 +235,10 @@ A handler is **connected** when tracing finds at least one recognized effect:
   `window.open(...)`.
 - Dialogs: `alert`, `confirm`, `prompt`.
 
-**A button is never flagged merely because its handler does not directly contain
-`fetch` or Axios.** If a helper called by the handler reaches HTTP, the handler
-is connected. If the handler updates local state, it is connected. Only handlers
-with no recognizable effect at all get a medium-confidence signal, and
+**A control is never flagged merely because its handler does not directly
+contain `fetch` or Axios.** If a helper called by the handler reaches HTTP, the
+handler is connected. If the handler updates local state, it is connected. Only
+handlers with no recognizable effect at all get a medium-confidence signal, and
 unresolved calls get a low-confidence signal.
 
 ### Next.js routes
@@ -471,10 +479,11 @@ PHANTOM is deliberately conservative, but static analysis has hard edges:
 
 - **Runtime behavior is not proven.** A connected handler can still fail at
   runtime; an unresolved handler can still work.
-- **Only `onClick` and `onSubmit`** are analyzed. Other events, render props,
-  imperative listeners, and event delegation are out of scope.
-- **Unbound buttons are not judged.** A `<button>` without `onClick` may rely on
-  form submission, a parent listener, or third-party wiring.
+- **Supported JSX events only.** Analysis covers the twelve event attributes
+  listed in [Handlers and tracing](#handlers-and-tracing). Other events, render
+  props, imperative listeners, and event delegation are out of scope.
+- **Unbound controls are not judged.** A `<button>` without a supported handler
+  may rely on form submission, a parent listener, or third-party wiring.
 - **HTTP recognition is shape-based.** It recognizes `fetch`/axios call shapes,
   including calls reached through local or imported helpers in scanned files.
   External API clients, generated SDKs, GraphQL clients, and hook wrappers such
@@ -554,7 +563,8 @@ false-positive guards:
 | `connected-fetch` | Button → local function → `fetch`, plus a state update. No findings. |
 | `connected-helper` | Button → imported helper → `fetch`. Cross-file tracing. No findings. |
 | `empty-handler` | Empty inline handler and empty `useCallback` handler. Two high findings. |
-| `form-submit` | `<form onSubmit>` → axios `POST`. No findings. |
+| `form-submit` | `<form onSubmit>` → axios `POST` and an `onChange` state update. No findings. |
+| `extended-events` | All ten additional event attributes, including inline, local, imported, aliased, and `useCallback` handlers; empty, unresolved, and no-effect cases; native and custom elements. |
 | `valid-buttons` | State-update handler, `useCallback` fetch, and an unbound button. No findings. |
 | `unresolved-handler` | `props.onSave` handler and a dynamic `import()`. Low-confidence unresolved findings, no high/medium claims. |
 | `no-effect-handler` | Logging-only and compute-only handlers. Medium-confidence no-effect findings. |
@@ -600,7 +610,7 @@ findings.
 | `src/cli.ts` | Commander command, output selection, exit codes. |
 | `src/core/discovery.ts` | fast-glob file discovery and default exclusions. |
 | `src/core/project.ts` | Standalone ts-morph project, syntactic diagnostics, parse errors. |
-| `src/core/events.ts` | JSX `onClick`/`onSubmit` binding extraction. |
+| `src/core/events.ts` | JSX supported-event binding extraction. |
 | `src/core/http.ts` | `fetch` and Axios call recognition, URL/method extraction. |
 | `src/core/trace.ts` | Effect tracing across inline, local, and imported functions. |
 | `src/core/routes.ts` | Next.js route discovery and URL/route matching. |

@@ -11,10 +11,23 @@ and this project adheres to
 > The `0.1.0` entry below is a staged release candidate. It has **not** been
 > published to npm or tagged.
 
+### Added
+
+- Handler detection now covers `onChange`, `onInput`, `onKeyDown`, `onKeyUp`,
+  `onBlur`, `onFocus`, `onMouseEnter`, `onMouseLeave`, `onPointerDown`, and
+  `onPointerUp` in addition to `onClick` and `onSubmit`, using the existing
+  tracing, effect-classification, and confidence pipeline.
+- Tests for every additional event across inline, local, `useCallback`,
+  imported, and aliased handlers, plus empty, unresolved, no-effect, duplicate,
+  native-element, and custom-component cases.
+
 ### Changed
 
 - Repository metadata points at the public GitHub repository, and the package
   author is `lleolloke`.
+- Handler discovery applies the same rules to all supported events; a non-empty
+  handler is still classified by its observed effects, never connected by
+  default.
 - Finding IDs now include the handler or syntax-error column. Distinct findings
   that share a file and line are preserved; exact duplicates still deduplicate.
 

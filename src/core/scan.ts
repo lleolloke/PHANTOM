@@ -54,7 +54,7 @@ type StateSettersByFile = Map<SourceFile, StateSetterIndex>;
 
 const GLOBAL_LIMITATIONS = [
   'Static analysis only: PHANTOM reasons about source code and never executes it. Findings are signals, not proof of runtime behavior.',
-  'Only onClick and onSubmit JSX attributes are analyzed in this milestone. Other event props, render props, and imperative listeners are not.',
+  'Supported JSX event attributes are onClick, onSubmit, onChange, onInput, onKeyDown, onKeyUp, onBlur, onFocus, onMouseEnter, onMouseLeave, onPointerDown, and onPointerUp. Other event props, render props, and imperative listeners are not analyzed.',
   'HTTP detection covers global fetch and axios default/namespace/named-method imports. Custom API clients, wrappers, and generated SDKs are not recognized.',
   'Next.js routes are detected from app/ and pages/ path conventions, not by reading next.config.',
   'Dynamic imports, indirect callbacks, higher-order functions, dependency injection, and external packages can hide real connections.',

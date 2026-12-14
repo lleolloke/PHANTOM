@@ -8,8 +8,23 @@ import {
 } from 'ts-morph';
 import { redactSensitiveText } from './redact.js';
 
-/** Events in scope for the MVP. */
-export const ANALYZED_EVENTS = ['onClick', 'onSubmit'] as const;
+/**
+ * Supported JSX event attributes. React event prop names are case-sensitive.
+ */
+export const ANALYZED_EVENTS = [
+  'onClick',
+  'onSubmit',
+  'onChange',
+  'onInput',
+  'onKeyDown',
+  'onKeyUp',
+  'onBlur',
+  'onFocus',
+  'onMouseEnter',
+  'onMouseLeave',
+  'onPointerDown',
+  'onPointerUp',
+] as const;
 
 export interface EventBinding {
   sourceFile: SourceFile;
@@ -31,8 +46,9 @@ export function truncate(value: string, length = 180): string {
 }
 
 /**
- * Finds JSX elements with an `onClick` or `onSubmit` attribute, including
- * custom components such as `<Button onClick={...}>`.
+ * Finds JSX elements with a supported event attribute (see
+ * `ANALYZED_EVENTS`), including custom components such as
+ * `<Button onClick={...}>`.
  */
 export function findEventBindings(sourceFile: SourceFile): EventBinding[] {
   const bindings: EventBinding[] = [];
