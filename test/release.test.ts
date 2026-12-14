@@ -60,10 +60,10 @@ describe('release preflight', () => {
       author: 'PENDING: owner to supply public name',
       repository: {
         type: 'git',
-        url: 'git+https://github.com/leolloke/PHANTOM.git',
+        url: 'git+https://github.com/lleolloke/PHANTOM.git',
       },
-      bugs: { url: 'https://github.com/leolloke/PHANTOM/issues' },
-      homepage: 'https://github.com/leolloke/PHANTOM#readme',
+      bugs: { url: 'https://github.com/lleolloke/PHANTOM/issues' },
+      homepage: 'https://github.com/lleolloke/PHANTOM#readme',
     });
 
     const result = runPreflight(manifest);

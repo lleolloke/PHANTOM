@@ -12,7 +12,7 @@
 Do not open a public issue for a security problem.
 
 Use **Security → Advisories → Report a vulnerability** in the
-[PHANTOM repository](https://github.com/leolloke/PHANTOM/security/advisories/new).
+[PHANTOM repository](https://github.com/lleolloke/PHANTOM/security/advisories/new).
 If private reporting is not yet enabled, contact a repository maintainer through
 a private channel and include:
 

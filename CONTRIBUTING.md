@@ -13,13 +13,13 @@ feature volume.
   [SECURITY.md](SECURITY.md).
 
 > The repository is
-> [github.com/leolloke/PHANTOM](https://github.com/leolloke/PHANTOM).
+> [github.com/lleolloke/PHANTOM](https://github.com/lleolloke/PHANTOM).
 > Keep the `author` and repository metadata in `package.json` accurate.
 
 ## Local setup
 
 ```bash
-git clone https://github.com/leolloke/PHANTOM.git phantom
+git clone https://github.com/lleolloke/PHANTOM.git phantom
 cd phantom
 npm install          # also builds dist/ through the prepare script
 npm run check        # typecheck + tests + build
