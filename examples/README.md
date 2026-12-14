@@ -14,3 +14,7 @@ helper and a local state update), and no findings. The scan is read-only.
 
 `examples/react-buttons` is not a workspace package; it is excluded from the
 root install and is only scanned as source.
+
+For a demo that intentionally reports a disconnected handler, see
+[`../demo`](../demo/README.md). It lives outside `examples/` so the zero-findings
+smoke checks above remain meaningful.
